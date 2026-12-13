@@ -1,0 +1,35 @@
+name: Preprocessing Dataset
+
+on:
+  push:
+    paths:
+      - "heart_raw/**"
+      - "preprocessing/automate_Erlangga-Satrya-Husada.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  preprocess:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.7"
+
+      - name: Install dependencies
+        run: pip install pandas==2.2.3 scikit-learn==1.5.2 joblib
+
+      - name: Run preprocessing
+        run: python preprocessing/automate_Erlangga-Satrya-Husada.py
+
+      - name: Commit dataset hasil preprocessing
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add preprocessing/heart_preprocessing
+          git diff --cached --quiet || git commit -m "chore: update dataset hasil preprocessing"
+          git push
