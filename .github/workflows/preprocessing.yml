@@ -2,9 +2,6 @@ name: Preprocessing Dataset
 
 on:
   push:
-    paths:
-      - "heart_raw/**"
-      - "preprocessing/automate_Erlangga-Satrya-Husada.py"
   workflow_dispatch:
 
 permissions:
@@ -16,9 +13,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Cek OS runner
+        run: cat /etc/os-release | head -3
+
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12.7"
+          python-version: "3.12"
 
       - name: Install dependencies
         run: pip install pandas==2.2.3 scikit-learn==1.5.2 joblib
